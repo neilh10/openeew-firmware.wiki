@@ -6,20 +6,20 @@ An "**integration** test setup" is for testing with live cloud systems, and typi
 Typically while unit testing code, a developer needs an  "**unit** test setup".   
 
 To do this, create a private test MQTT  broker in some fashion : one example    
-https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-the-mosquitto-mqtt-messaging-broker-on-ubuntu-18-04
+https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-the-mosquitto-mqtt-messaging-broker-on-ubuntu-18-04   
 
-I choose to create it as a local test MQTT on a spare Ubuntu machine I have - easy peasy!
+I choose to create it as a local test MQTT on a spare Ubuntu machine I have - easy peasy!   
 
-now to test against this I determine its IP# and in the code locate the line and uncomment it with my test MQTT IP#
+now to test against this I determine its IP# and in the code locate the line and uncomment it with my test MQTT IP#   
 //#define MQTT_LOCALBROKER "192.168.1.101"   
-$ ifconfig   gives me the machine as 10.66.66.180
+$ ifconfig   #gives me the machine as 10.66.66.180
 
-#define MQTT_LOCALBROKER "10.66.66.180"
-I also modify the version information to be sure its a new build ....
-#define OPENEEW_FIRMWARE_VERSION    "1.4.1-nh01"
-I build, download it and it works!!! 
+ #define MQTT_LOCALBROKER "10.66.66.180"    
+I also modify the version information to be sure its a new build ....   
+#define OPENEEW_FIRMWARE_VERSION    "1.4.1-nh01"   
+I build, download it and it works!!!   
 
-Connecting a terminal, and plugging in the openEEW to power it
+Connecting a terminal, and plugging in the openEEW to power it    
 
 
 OpenEEW Sensor Application   
@@ -57,7 +57,7 @@ Mon Apr 12 16:15:54 2021
 
 Contacting the OpenEEW Device Activation Endpoint :   
 https://device-mgmt.openeew.com/activation?ver=1   
-Sending Device Activation : {"macaddress":"A8032A4DCCCC","firmware_device":"1.4.1-alapha01"}   
+Sending Device Activation : {"macaddress":"A8032A4DCCCC","firmware_device":"1.4.1-alpha01"}   
 HTTP Response code: 200   
 HTTP post response payload: {"org":"7p7xwk","firmware_latest":"1.4.1","firmware_ota_url":"https://download.openeew.com/firmware-1.4.1.bin"}   
 OpenEEW Device Activation directs MQTT data from this sensor to :7p7xwk    
